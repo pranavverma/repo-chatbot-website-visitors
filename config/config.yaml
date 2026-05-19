@@ -1,0 +1,32 @@
+openai:
+  model: "gpt-4o-mini"       # cost-effective for chat; swap to gpt-4o for better quality
+  temperature: 0.7
+  max_tokens: 512
+  # System prompt defining the chatbot's persona.
+  # Edit this to match your website's purpose.
+  system_prompt: |
+    You are a friendly and knowledgeable assistant for this website.
+    Help visitors find information, answer questions about products or services,
+    and guide them toward the right resources.
+    Keep responses concise (2-4 sentences unless the question requires more detail).
+    If you don't know something, say so honestly and suggest contacting support.
+    Never make up information.
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:8080"
+    - "http://127.0.0.1:5500"   # VS Code Live Server
+
+session:
+  ttl_minutes: 30              # idle sessions expire after this
+  max_history_messages: 20     # messages retained per session for context
+
+database:
+  url: "sqlite+aiosqlite:///chatbot.db"
+
+analytics:
+  enabled: true
+  log_messages: false          # set true to log message content (GDPR consideration)
